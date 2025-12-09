@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Contact Us - Ember Café</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="css/style.css" rel="stylesheet" type="text/css">
+	<link href="css/custom.css" rel="stylesheet" type="text/css">
+	<style>
+		/* Same styles as index page */
+		#page {
+			max-width: 1200px;
+			border-radius: 20px;
+			margin: 20px auto;
+			background: white;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+			padding: 20px;
+		}
+		
+		.header-container {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 30px;
+			padding: 10px 0;
+		}
+		
+		#logo {
+			width: 100px;
+			height: 140px;
+			transition: transform 0.3s ease;
+			filter: drop-shadow(0 3px 10px rgba(0,0,0,0.1));
+		}
+		
+		#logo:hover {
+			transform: scale(1.05);
+		}
+		
+		.shop-name {
+			flex-grow: 1;
+			text-align: center;
+			font-family: 'Segoe UI', 'Arial', sans-serif;
+		}
+		
+		.shop-name h1 {
+			color: #8b4513;
+			font-size: 32px;
+			font-weight: 700;
+			margin: 0;
+			letter-spacing: 1px;
+			text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+		}
+		
+		.shop-name p {
+			color: #a0522d;
+			font-size: 16px;
+			margin: 5px 0 0 0;
+			font-weight: 500;
+		}
+		
+		/* Navigation - MATCHES INDEX PAGE */
+		#header {
+			height: auto !important;
+			padding: 15px 0 !important;
+			background: none !important;
+			border-bottom: 2px solid #f0e6d6 !important;
+			margin-bottom: 20px !important;
+		}
+		
+		.navigation {
+			display: flex !important;
+			justify-content: center !important;
+			align-items: center !important;
+			gap: 5px !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			background: linear-gradient(135deg, #8b4513, #a0522d) !important;
+			border-radius: 10px !important;
+			box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2) !important;
+		}
+		
+		.navigation li {
+			float: none !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			flex: 1 !important;
+			text-align: center !important;
+			list-style: none !important;
+		}
+		
+		.navigation li a {
+			display: block !important;
+			padding: 12px 5px !important;
+			font-size: 14px !important;
+			font-weight: 600 !important;
+			color: white !important;
+			text-decoration: none !important;
+			transition: all 0.3s ease !important;
+			border-radius: 8px !important;
+			margin: 2px !important;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+			letter-spacing: 0.3px !important;
+		}
+		
+		.navigation li a:hover {
+			background: rgba(255, 255, 255, 0.15) !important;
+			transform: translateY(-1px) !important;
+		}
+		
+		.navigation li a.active {
+			background: rgba(255, 255, 255, 0.2) !important;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+		}
+		
+		/* Coffee sidebar - MATCHES INDEX PAGE */
+		.coffee-items-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 25px;
+			margin: 0;
+			padding: 0;
+		}
+		
+		.coffee-item {
+			flex: 0 0 auto;
+			text-align: center;
+			list-style: none;
+			background: #f8f5f0;
+			border-radius: 12px;
+			padding: 15px;
+			transition: all 0.3s ease;
+			min-width: 180px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+			margin-bottom: 20px;
+		}
+		
+		.coffee-item:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+			background: white;
+		}
+		
+		.coffee-item img {
+			width: 140px;
+			height: 140px;
+			border-radius: 10px;
+			object-fit: cover;
+			margin: 0 auto 15px;
+			display: block;
+			border: 3px solid #e0d6d6;
+			transition: all 0.3s ease;
+		}
+		
+		.coffee-item:hover img {
+			border-color: #d4a574;
+			transform: scale(1.05);
+		}
+		
+		.coffee-item h3 {
+			margin: 10px 0 0 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.coffee-item h3 a {
+			color: #8b4513;
+			text-decoration: none;
+			font-size: 16px;
+			font-weight: 600;
+			transition: color 0.3s;
+		}
+		
+		.coffee-item h3 a:hover {
+			color: #a0522d;
+			text-decoration: underline;
+		}
+		
+		/* Contact page styling */
+		.contact-header {
+			color: #8b4513;
+			font-size: 28px;
+			margin-bottom: 30px;
+			text-align: center;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.contact-methods {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 25px;
+			margin-bottom: 40px;
+		}
+		
+		.contact-card {
+			background: #fffaf3;
+			border-radius: 12px;
+			padding: 25px;
+			border: 2px solid #f0e6d6;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+			transition: all 0.3s ease;
+		}
+		
+		.contact-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+		}
+		
+		.contact-card h3 {
+			color: #8b4513;
+			font-size: 20px;
+			margin-bottom: 15px;
+			padding-bottom: 10px;
+			border-bottom: 3px solid #d4a574;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.contact-card p {
+			color: #000000;
+			line-height: 1.6;
+			margin: 10px 0;
+		}
+		
+		.contact-card a {
+			color: #8b4513;
+			text-decoration: none;
+			font-weight: 500;
+		}
+		
+		.contact-card a:hover {
+			color: #a0522d;
+			text-decoration: underline;
+		}
+		
+		.contact-form-section {
+			background: #f8f5f0;
+			border-radius: 12px;
+			padding: 30px;
+			margin-top: 30px;
+			border: 2px solid #e0d6d6;
+		}
+		
+		.contact-form-section h2 {
+			color: #8b4513;
+			font-size: 24px;
+			margin-bottom: 20px;
+			text-align: center;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.form-group {
+			margin-bottom: 20px;
+		}
+		
+		.form-group label {
+			display: block;
+			margin-bottom: 8px;
+			color: #222;
+			font-weight: 600;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.form-group input,
+		.form-group textarea {
+			width: 100%;
+			padding: 12px;
+			border: 2px solid #e0d6d6;
+			border-radius: 8px;
+			font-size: 15px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			transition: border-color 0.3s ease;
+		}
+		
+		.form-group input:focus,
+		.form-group textarea:focus {
+			outline: none;
+			border-color: #d4a574;
+		}
+		
+		.form-group textarea {
+			min-height: 150px;
+			resize: vertical;
+		}
+		
+		.form-row {
+			display: flex;
+			gap: 20px;
+		}
+		
+		.form-row .form-group {
+			flex: 1;
+		}
+		
+		.submit-btn {
+			background: linear-gradient(135deg, #8b4513, #a0522d);
+			color: white;
+			border: none;
+			padding: 14px 35px;
+			border-radius: 8px;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			display: block;
+			margin: 30px auto 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.submit-btn:hover {
+			background: linear-gradient(135deg, #a0522d, #8b4513);
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+		}
+		
+		.location-info {
+			background: #fffaf3;
+			border-radius: 12px;
+			padding: 25px;
+			margin-top: 30px;
+			border-left: 5px solid #d4a574;
+		}
+		
+		.location-info h3 {
+			color: #8b4513;
+			font-size: 20px;
+			margin-bottom: 15px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.location-info p {
+			color: #000000;
+			line-height: 1.6;
+			margin: 10px 0;
+		}
+		
+		/* Footer - MATCHES INDEX PAGE */
+		#footer {
+			background: linear-gradient(135deg, #2c1810, #3a2418);
+			color: white;
+			border-radius: 15px 15px 0 0;
+			margin-top: 40px;
+			padding: 30px 0;
+			text-align: center;
+		}
+		
+		#footer ul {
+			margin: 0 0 20px 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: 15px;
+		}
+		
+		#footer ul li {
+			list-style: none;
+		}
+		
+		#footer ul li a {
+			color: #d4a574 !important;
+			text-decoration: none;
+			font-weight: 500;
+		}
+		
+		#footer ul li a:hover {
+			color: white !important;
+			text-decoration: underline;
+		}
+		
+		#footer span {
+			display: block;
+			margin: 15px 0;
+			color: #f0e6d6;
+			line-height: 1.6;
+		}
+		
+		#footer span strong {
+			background: rgba(255,255,255,0.1);
+			padding: 8px 15px;
+			border-radius: 5px;
+			display: inline-block;
+			margin-top: 10px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		#footer .connect {
+			background: none;
+			padding: 0;
+			margin-top: 20px;
+		}
+		
+		/* Responsive */
+		@media (max-width: 768px) {
+			.contact-methods {
+				grid-template-columns: 1fr;
+			}
+			
+			.form-row {
+				flex-direction: column;
+				gap: 0;
+			}
+			
+			.header-container {
+				flex-direction: column;
+				text-align: center;
+				gap: 15px;
+			}
+			
+			.shop-name h1 {
+				font-size: 28px;
+			}
+			
+			#logo {
+				width: 80px;
+				height: 112px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div id="page">
+		<!-- HEADER WITH LOGO AND SHOP NAME -->
+		<div class="header-container">
+			<a href="index.html">
+				<img id="logo" src="images/logo.png" alt="Ember Café Logo">
+			</a>
+			<div class="shop-name">
+				<h1>Ember Café</h1>
+				<p>Artisanal Coffee Experience</p>
+			</div>
+			<div style="width: 100px;"></div>
+		</div>
+		
+		<!-- NAVIGATION BAR -->
+		<div id="header">
+			<ul class="navigation">
+				<li><a href="about.html">About Us</a></li>
+				<li><a href="flavors.html">Our Coffee</a></li>
+				<li><a href="blog.html">Coffee Blog</a></li>
+				<li><a class="active" href="contact.html">Contact Us</a></li>
+			</ul>
+		</div>
+		
+		<div id="sidebar"> 
+			<h2>COFFEE OF THE DAY</h2>
+			<ul class="coffee-items-container">
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee1.jpeg" alt="Morning Sunrise Blend"></a>
+					<h3><a href="flavors.html">Morning Sunrise Blend</a></h3>
+				</li>
+			</ul>
+			<h2>POPULAR BREWS</h2>
+			<ul class="coffee-items-container">
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee2.jpeg" alt="Dark Forest Roast"></a>
+					<h3><a href="flavors.html">Dark Forest Roast</a></h3>
+				</li>
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee3.jpeg" alt="Golden Valley Blend"></a>
+					<h3><a href="flavors.html">Golden Valley Blend</a></h3>
+				</li>
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee4.jpeg" alt="Mountain Mist Coffee"></a>
+					<h3><a href="flavors.html">Mountain Mist Coffee</a></h3>
+				</li>
+			</ul>
+		</div>
+		
+		<div id="content"> 
+			<div class="content"> 
+				<div class="header">
+					<div class="footer">
+						<div class="body">
+							<h1 class="contact-header">Get in Touch</h1>
+							
+							<div class="contact-methods">
+								<div class="contact-card">
+									<h3>Phone & Email</h3>
+									<p><strong>General Inquiries:</strong></p>
+									<p>📞 755-811-4255</p>
+									<p>📧 <a href="mailto:info@embercafe.com">info@embercafe.com</a></p>
+									<p><strong>Hours:</strong></p>
+									<p>Monday - Friday: 7am - 8pm</p>
+									<p>Saturday - Sunday: 8am - 9pm</p>
+								</div>
+								
+								<div class="contact-card">
+									<h3>Visit Our Café</h3>
+									<p><strong>Address:</strong></p>
+									<p>3550 Coffeehouse Avenue</p>
+									<p>Brooklyn, New York 11201</p>
+									<p><strong>Nearest Transit:</strong></p>
+									<p>Subway: F, G at Bergen St</p>
+									<p>Bus: B61, B67</p>
+								</div>
+								
+								<div class="contact-card">
+									<h3>Wholesale & Business</h3>
+									<p>For coffee shops, restaurants, and office accounts:</p>
+									<p>📞 755-811-4256</p>
+									<p>📧 <a href="mailto:sales@embercafe.com">sales@embercafe.com</a></p>
+									<p>Minimum order: 5 lbs</p>
+									<p>Free delivery in NYC area</p>
+								</div>
+								
+								<div class="contact-card">
+									<h3>Follow Us</h3>
+									<p>Stay connected for updates, events, and coffee tips:</p>
+									<p>📱 Instagram: @embercafe</p>
+									<p>🐦 Twitter: @embercafe_nyc</p>
+									<p>📘 Facebook: Ember Café</p>
+									<p>Join our newsletter for exclusive offers</p>
+								</div>
+							</div>
+							
+							<div class="contact-form-section">
+								<h2>Send Us a Message</h2>
+								<form id="contactForm">
+									<div class="form-row">
+										<div class="form-group">
+											<label for="name">Full Name *</label>
+											<input type="text" id="name" name="name" required>
+										</div>
+										<div class="form-group">
+											<label for="email">Email Address *</label>
+											<input type="email" id="email" name="email" required>
+										</div>
+									</div>
+									
+									<div class="form-group">
+										<label for="subject">Subject</label>
+										<input type="text" id="subject" name="subject">
+									</div>
+									
+									<div class="form-group">
+										<label for="message">Message *</label>
+										<textarea id="message" name="message" required></textarea>
+									</div>
+									
+									<button type="submit" class="submit-btn">Send Message</button>
+								</form>
+							</div>
+							
+							<div class="location-info">
+								<h3>Location & Parking</h3>
+								<p>We're located in the heart of Brooklyn, easily accessible by public transportation. Street parking is available but limited. There's a paid parking lot two blocks away on Smith Street.</p>
+								<p>Our café features free Wi-Fi, ample seating, power outlets at every table, and a quiet back area perfect for working or studying. We're wheelchair accessible with a ramp at the entrance.</p>
+								<p>Looking forward to welcoming you to Ember Café!</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<div id="footer">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="about.html">About</a></li>
+					<li><a href="flavors.html">Coffee</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="contact.html">Contact</a></li>
+				</ul>
+				<span>&copy; 2024 Ember Café. All rights reserved.<br>
+				<strong>Student ID: 25224534 • Name: KHAN RAMIMUR RAHMAN</strong></span>
+				<ul class="connect">
+					<li>Connect with us:</li>
+					<li><a class="facebook" href="#" title="Facebook">Facebook</a></li>
+					<li><a class="twitter" href="#" title="Twitter">Twitter</a></li>
+					<li><a class="email" href="#" title="Email">Email</a></li>
+					<li><a class="instagram" href="#" title="Instagram">Instagram</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	
+	<script>
+		// Form submission handler
+		document.getElementById('contactForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			// Get form values
+			const name = document.getElementById('name').value;
+			const email = document.getElementById('email').value;
+			const subject = document.getElementById('subject').value;
+			const message = document.getElementById('message').value;
+			
+			// Simple validation
+			if (name && email && message) {
+				alert('Thank you, ' + name + '! Your message has been sent. We\'ll get back to you at ' + email + ' within 24 hours.');
+				
+				// Reset form
+				document.getElementById('contactForm').reset();
+			} else {
+				alert('Please fill in all required fields (marked with *).');
+			}
+		});
+	</script>
+</body>
+</html>

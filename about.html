@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>About Us - Ember Café</title>
+	<meta charset="utf-8">
+	<link href="css/style.css" rel="stylesheet" type="tex<!DOCTYPE html>
+<html>
+<head>
+	<title>About Us - Ember Café</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="css/style.css" rel="stylesheet" type="text/css">
+	<link href="css/custom.css" rel="stylesheet" type="text/css">
+	<style>
+		/* Same styles as index page */
+		#page {
+			max-width: 1200px;
+			border-radius: 20px;
+			margin: 20px auto;
+			background: white;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+			padding: 20px;
+		}
+		
+		.header-container {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 30px;
+			padding: 10px 0;
+		}
+		
+		#logo {
+			width: 100px;
+			height: 140px;
+			transition: transform 0.5s ease;
+			filter: drop-shadow(0 3px 10px rgba(0,0,0,0.1));
+		}
+		
+		#logo:hover {
+			transform: scale(1.05);
+		}
+		
+		.shop-name {
+			flex-grow: 1;
+			text-align: center;
+			font-family: 'Segoe UI', 'Arial', sans-serif;
+		}
+		
+		.shop-name h1 {
+			color: #8b4513;
+			font-size: 32px;
+			font-weight: 700;
+			margin: 0;
+			letter-spacing: 1px;
+			text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+		}
+		
+		.shop-name p {
+			color: #a0522d;
+			font-size: 16px;
+			margin: 5px 0 0 0;
+			font-weight: 500;
+		}
+		
+		/* Navigation */
+		#header {
+			height: auto !important;
+			padding: 15px 0 !important;
+			background: none !important;
+			border-bottom: 2px solid #f0e6d6 !important;
+			margin-bottom: 20px !important;
+		}
+		
+		.navigation {
+			display: flex !important;
+			justify-content: center !important;
+			align-items: center !important;
+			gap: 5px !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			background: linear-gradient(135deg, #8b4513, #a0522d) !important;
+			border-radius: 10px !important;
+			box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2) !important;
+		}
+		
+		.navigation li {
+			float: none !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			flex: 1 !important;
+			text-align: center !important;
+			list-style: none !important;
+		}
+		
+		.navigation li a {
+			display: block !important;
+			padding: 12px 5px !important;
+			font-size: 14px !important;
+			font-weight: 600 !important;
+			color: white !important;
+			text-decoration: none !important;
+			transition: all 0.3s ease !important;
+			border-radius: 8px !important;
+			margin: 2px !important;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+			letter-spacing: 0.3px !important;
+		}
+		
+		.navigation li a:hover {
+			background: rgba(255, 255, 255, 0.15) !important;
+			transform: translateY(-1px) !important;
+		}
+		
+		.navigation li a.active {
+			background: rgba(255, 255, 255, 0.2) !important;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+		}
+		
+		/* Coffee sidebar */
+		.coffee-items-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 25px;
+			margin: 0;
+			padding: 0;
+		}
+		
+		.coffee-item {
+			flex: 0 0 auto;
+			text-align: center;
+			list-style: none;
+			background: #f8f5f0;
+			border-radius: 12px;
+			padding: 15px;
+			transition: all 0.3s ease;
+			min-width: 180px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+			margin-bottom: 20px;
+		}
+		
+		.coffee-item:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+			background: white;
+		}
+		
+		.coffee-item img {
+			width: 140px;
+			height: 140px;
+			border-radius: 10px;
+			object-fit: cover;
+			margin: 0 auto 15px;
+			display: block;
+			border: 3px solid #e0d6d6;
+			transition: all 0.3s ease;
+		}
+		
+		.coffee-item:hover img {
+			border-color: #d4a574;
+			transform: scale(1.05);
+		}
+		
+		.coffee-item h3 {
+			margin: 10px 0 0 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		.coffee-item h3 a {
+			color: #8b4513;
+			text-decoration: none;
+			font-size: 16px;
+			font-weight: 600;
+			transition: color 0.3s;
+		}
+		
+		.coffee-item h3 a:hover {
+			color: #a0522d;
+			text-decoration: underline;
+		}
+		
+		/* Content styling */
+		.header .footer .body h1 {
+			color: #8b4513;
+			font-size: 28px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			margin-bottom: 20px;
+		}
+		
+		.header .footer .body ul li {
+			margin-bottom: 30px;
+			padding: 20px;
+			background: #fffaf3;
+			border-radius: 10px;
+			border-left: 5px solid #d4a574;
+		}
+		
+		.header .footer .body ul li h2 a {
+			color: #222 !important;
+			font-weight: 700 !important;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			text-decoration: none;
+		}
+		
+		.header .footer .body ul li p {
+			color: #000000;
+			font-size: 16px;
+			line-height: 1.6;
+			margin-top: 10px;
+		}
+		
+		/* Footer */
+		#footer {
+			background: linear-gradient(135deg, #2c1810, #3a2418);
+			color: white;
+			border-radius: 15px 15px 0 0;
+			margin-top: 40px;
+			padding: 30px 0;
+			text-align: center;
+		}
+		
+		#footer ul {
+			margin: 0 0 20px 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: 15px;
+		}
+		
+		#footer ul li {
+			list-style: none;
+		}
+		
+		#footer ul li a {
+			color: #d4a574 !important;
+			text-decoration: none;
+			font-weight: 500;
+		}
+		
+		#footer ul li a:hover {
+			color: white !important;
+			text-decoration: underline;
+		}
+		
+		#footer span {
+			display: block;
+			margin: 15px 0;
+			color: #f0e6d6;
+			line-height: 1.6;
+		}
+		
+		#footer span strong {
+			background: rgba(255,255,255,0.1);
+			padding: 8px 15px;
+			border-radius: 5px;
+			display: inline-block;
+			margin-top: 10px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		
+		#footer .connect {
+			background: none;
+			padding: 0;
+			margin-top: 20px;
+		}
+	</style>
+</head>
+<body>
+	<div id="page">
+		<!-- HEADER WITH LOGO AND SHOP NAME -->
+		<div class="header-container">
+			<a href="index.html">
+				<img id="logo" src="images/logo.png" alt="Ember Café Logo">
+			</a>
+			<div class="shop-name">
+				<h1>Ember Café</h1>
+				<p>Artisanal Coffee Experience</p>
+			</div>
+			<div style="width: 100px;"></div>
+		</div>
+		
+		<!-- NAVIGATION BAR -->
+		<div id="header">
+			<ul class="navigation">
+				<li><a class="active" href="about.html">About Us</a></li>
+				<li><a href="flavors.html">Our Coffee</a></li>
+				<li><a href="blog.html">Coffee Blog</a></li>
+				<li><a href="contact.html">Contact Us</a></li>
+			</ul>
+		</div>
+		
+		<div id="sidebar"> 
+			<h2>COFFEE OF THE DAY</h2>
+			<ul class="coffee-items-container">
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee1.jpeg" alt="Morning Sunrise Blend"></a>
+					<h3><a href="flavors.html">Morning Sunrise Blend</a></h3>
+				</li>
+			</ul>
+			<h2>POPULAR BREWS</h2>
+			<ul class="coffee-items-container">
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee2.jpeg" alt="Dark Forest Roast"></a>
+					<h3><a href="flavors.html">Dark Forest Roast</a></h3>
+				</li>
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee3.jpeg" alt="Golden Valley Blend"></a>
+					<h3><a href="flavors.html">Golden Valley Blend</a></h3>
+				</li>
+				<li class="coffee-item">
+					<a href="flavors.html"><img src="images/coffee4.jpeg" alt="Mountain Mist Coffee"></a>
+					<h3><a href="flavors.html">Mountain Mist Coffee</a></h3>
+				</li>
+			</ul>
+		</div>
+		<div id="content"> 
+			<!-- start of class content -->
+			<div class="content"> 
+				<!-- start inner page content box background -->
+				<div class="header">
+					<div class="footer">
+						<div class="body">
+							<h1>About Ember Café</h1>
+							<ul>
+								<li>
+									<h2><a href="#">Our Coffee Philosophy</a></h2>
+									<p>
+										At Ember Café, we believe coffee is more than just a morning ritual—it's an experience that connects people. Every bean tells a story of its origin, and every cup reflects the care and craftsmanship that goes into its creation. I have always been fond of coffee, both of drinking it and of the entire brewing process. Fresh beans have a wonderful aroma, and I cherish the time spent waiting as it brews. Then comes that first perfect sip.
+									</p>
+								</li>
+								<li>
+									<h2><a href="#">Sustainable Sourcing</a></h2>
+									<p>
+										We partner directly with sustainable farms around the world to ensure ethical practices and exceptional quality. From the high-altitude plantations of Colombia to the volcanic soils of Ethiopia, we select only the finest beans. Each batch is roasted in-house by our master roasters who carefully highlight unique flavor profiles—from bright and floral to rich and chocolatey.
+									</p>
+								</li>
+								<li>
+									<h2><a href="#">The Ember Experience</a></h2>
+									<p>
+										Preparing coffee is a personal ritual. Every cup is unique. It's my preferred method of beginning the day, changing my mood, or enjoying a relaxing moment. At Ember Café, we want you to experience the same warmth and satisfaction with every cup. Whether you're seeking your morning ritual or an afternoon escape, our curated selection offers something for every palate.
+									</p>
+								</li>
+								<li>
+									<h2><a href="#">Visit Us</a></h2>
+									<p>
+										Visit us to discover why Ember Café has become a destination for coffee enthusiasts. Our knowledgeable baristas are passionate about sharing their expertise and helping you find your perfect brew. We believe that every customer deserves a memorable coffee experience, and we're dedicated to making that happen with every cup we serve.
+									</p>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<!-- end inner page content box background --> 
+			</div>
+			<!-- end of class content -->
+			<div id="footer">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="about.html">About</a></li>
+					<li><a href="flavors.html">Coffee</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="contact.html">Contact</a></li>
+				</ul>
+				<span>&copy; 2024 Ember Café. All rights reserved.<br>
+				<strong>Student ID: 25224534 • Name: KHAN RAMIMUR RAHMAN</strong></span>
+				<ul class="connect">
+					<li>Connect with us:</li>
+					<li><a class="facebook" href="#" title="Facebook">Facebook</a></li>
+					<li><a class="twitter" href="#" title="Twitter">Twitter</a></li>
+					<li><a class="email" href="#" title="Email">Email</a></li>
+					<li><a class="instagram" href="#" title="Instagram">Instagram</a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- end of ID content--> 
+	</div>
+</body>
+</html>
